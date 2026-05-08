@@ -115,7 +115,7 @@ class BrowserSession:
     def get_text(self, selector: str = "body") -> str:
         try:
             return self.page.text_content(selector) or ""
-        except:
+        except Exception:
             return ""
 
     def get_html(self, selector: str = None) -> str:
@@ -123,7 +123,7 @@ class BrowserSession:
             if selector:
                 return self.page.inner_html(selector) or ""
             return self.page.content()
-        except:
+        except Exception:
             return ""
 
     def screenshot(self, path: str = None) -> str:
@@ -166,9 +166,9 @@ class BrowserSession:
                         "aria_label": el.get_attribute("aria-label") or "",
                         "href": el.get_attribute("href") or "",
                     })
-                except:
+                except Exception:
                     pass
-        except:
+        except Exception:
             pass
         return tree
 
